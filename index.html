@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>생일 축하 카드</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky" id="sky" aria-hidden="true"></div>
+  <div class="container">
+    <div class="card" role="group" aria-label="생일 카드">
+      <h1><span id="name">준</span>, 생일 축하해! 🎉</h1>
+      <div class="emojis">🎈🎂🥳✨💝</div>
+      <p id="wish" class="wish">
+오늘은 너의 특별한 날!  
+항상 건강하고 웃음 가득하길 바라.  
+네가 바라는 일들이 하나씩 다 이뤄지길 응원할게.  
+늘 빛나 줘 ✨ 행복이랑 사랑 듬뿍 받는 하루 보내! 🎂🎉🎈
+      </p>
+      <button class="btn" id="revealBtn" aria-controls="wish">원하는 메시지 보기</button>
+    </div>
+  </div>
+  <span class="sr" id="sr-status" aria-live="polite"></span>
+  <script>
+    const wish = document.getElementById('wish');
+    const btn  = document.getElementById('revealBtn');
+    const sr   = document.getElementById('sr-status');
+    function showWish(){
+      wish.classList.add('show');
+      btn.style.display = 'none';
+      sr.textContent = '메시지가 표시되었습니다.';
+    }
+    setTimeout(() => {
+      showWish();
+    }, 2200);
+    btn.addEventListener('click', showWish);
+    const params = new URLSearchParams(location.search);
+    const nm = params.get('name');
+    if (nm) {
+      document.getElementById('name').textContent = nm;
+    }
+    const sky = document.getElementById('sky');
+    const colors = ['#f87171','#fb7185','#f472b6','#a78bfa','#60a5fa','#34d399','#f59e0b'];
+    const count = 18;
+    for (let i=0; i<count; i++) {
+      const b = document.createElement('div');
+      b.className = 'balloon';
+      const left = Math.random() * 100;
+      const size = 36 + Math.random()*28;
+      const dur  = 10 + Math.random()*8;
+      const drift = (Math.random() * 120 - 60) + 'px';
+      const col = colors[Math.floor(Math.random()*colors.length)];
+      b.style.left = left + 'vw';
+      b.style.width = size + 'px';
+      b.style.height = (size + 12) + 'px';
+      b.style.setProperty('--dur', dur + 's');
+      b.style.setProperty('--drift', drift);
+      b.style.setProperty('--bcol', col);
+      sky.appendChild(b);
+    }
+  </script>
+</body>
+</html>
